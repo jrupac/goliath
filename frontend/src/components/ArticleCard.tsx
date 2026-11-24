@@ -86,6 +86,15 @@ const ArticleCard = ({ modalOpen = false, ...props }: ArticleProps) => {
     loading: false,
   });
 
+  // The bars tint by the same rule that decides whether the card in the list
+  // is drawn bright or dimmed, so that an article and its card never
+  // disagree about the state they show. In the saved stream that state is
+  // whether the article is saved, not whether it has been read.
+  const isDimmed =
+    props.selectionType === SelectionType.Saved
+      ? !article.isSaved
+      : article.isRead;
+
   // This component is deliberately not keyed on the article id: keying it
   // would remount the whole card — roughly forty MUI elements — on every
   // article change, where reconciling is far cheaper. The cost of reconciling
@@ -281,7 +290,14 @@ const ArticleCard = ({ modalOpen = false, ...props }: ArticleProps) => {
   };
 
   return (
-    <Stack className="GoliathArticleCardColumn" ref={columnRef}>
+    <Stack
+      className={
+        isDimmed
+          ? 'GoliathArticleCardColumn'
+          : 'GoliathArticleCardColumn GoliathArticleCardColumnUnread'
+      }
+      ref={columnRef}
+    >
       {/* The article the pull is heading for. Drawn before the one being
           read, and so behind it: pulling down uncovers it where it already
           is, and pulling up brings it in from below. */}

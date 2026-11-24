@@ -110,6 +110,16 @@
     transparent
   );
 
+  /* The same bar over an article that has not been read, which takes a
+     larger share of the accent: what is being read carries its own state,
+     rather than leaving the list alongside to say it. */
+  --content-scrim-unread-color: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--accent-color) 13%, var(--content-background-color))
+      72%,
+    transparent
+  );
+
   --content-code-background-color: #11151a;
   --content-code-font-color: #f38a6a;
   --content-pre-background-color: #13171d;
@@ -158,6 +168,11 @@
     in srgb,
     var(--content-background-color) 94%,
     var(--accent-color) 6%
+  );
+  --bar-accent-background-unread-color: color-mix(
+    in srgb,
+    var(--content-background-color) 87%,
+    var(--accent-color) 13%
   );
 
   --bar-font-color: var(--content-font-color);

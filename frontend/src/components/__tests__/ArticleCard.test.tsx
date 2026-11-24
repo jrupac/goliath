@@ -202,6 +202,49 @@ describe('ArticleCard', () => {
     expect(mockOnNext).toHaveBeenCalledTimes(1);
   });
 
+  it('tints its bars by the state the list draws the article in', () => {
+    const unread = render(<ArticleCard {...makeProps()} />);
+    expect(unread.container.firstChild).toHaveClass(
+      'GoliathArticleCardColumnUnread'
+    );
+    unread.unmount();
+
+    const read = render(
+      <ArticleCard {...makeProps({ article: { isRead: true } })} />
+    );
+    expect(read.container.firstChild).not.toHaveClass(
+      'GoliathArticleCardColumnUnread'
+    );
+    read.unmount();
+
+    // Saved articles are a stream of their own, in which saving rather than
+    // reading is the state on show.
+    const savedUnread = render(
+      <ArticleCard
+        {...makeProps({
+          article: { isRead: true, isSaved: true },
+          selectionType: SelectionType.Saved,
+        })}
+      />
+    );
+    expect(savedUnread.container.firstChild).toHaveClass(
+      'GoliathArticleCardColumnUnread'
+    );
+    savedUnread.unmount();
+
+    const savedRead = render(
+      <ArticleCard
+        {...makeProps({
+          article: { isRead: false, isSaved: false },
+          selectionType: SelectionType.Saved,
+        })}
+      />
+    );
+    expect(savedRead.container.firstChild).not.toHaveClass(
+      'GoliathArticleCardColumnUnread'
+    );
+  });
+
   it('renders the byline above the scroller, both inside the carried pane', () => {
     const props = makeProps();
     const { container } = render(<ArticleCard {...props} />);

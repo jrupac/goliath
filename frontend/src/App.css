@@ -1234,6 +1234,19 @@
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--content-border-color);
   box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+/* Both bars of an article that has not been read yet. They are the only
+   chrome the reading pane has, so they carry the state of what is open in
+   the same way a card in the list does -- which matters most when the list
+   is not on screen at all. */
+.GoliathArticleCardColumnUnread .GoliathArticleByline {
+  background-color: var(--bar-accent-background-unread-color);
+}
+
+.GoliathArticleCardColumnUnread .GoliathArticleTitleBar {
+  background: var(--content-scrim-unread-color);
 }
 
 /* Scrollbar rail, drawn over the title bar rather than under it — which is
@@ -1350,6 +1363,9 @@
   white-space: nowrap;
   /* Accent tint is what sets the reading pane's bar apart from the other two */
   background-color: var(--bar-accent-background-color);
+  /* Read state can change while the article is on screen, and the bars are
+     large enough that switching them outright reads as a flash. */
+  transition: background-color 0.2s ease;
   border-left: 1px solid var(--content-border-color);
   /* Carries the list's shadow across the byline as well, so the lighter
      surface casts down the whole height of the pane rather than stopping at
