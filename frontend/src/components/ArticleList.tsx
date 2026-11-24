@@ -476,6 +476,7 @@ const ArticleList = ({
           feedTitle={articleView.feedTitle}
           feedId={articleView.feedId}
           selected={index === scrollIndex}
+          isLast={index === articleEntriesCls.length - 1}
           showPreviews={showPreviews}
           onSelect={handleClickArticle}
           onToggleRead={handleToggleArticleRead}

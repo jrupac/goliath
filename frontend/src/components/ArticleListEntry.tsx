@@ -18,6 +18,9 @@ export interface ArticleListEntryProps {
   feedTitle: string;
   feedId: string;
   selected: boolean;
+  // The last card has the list's own surface below it rather than another
+  // card, which its divider has to answer.
+  isLast: boolean;
   showPreviews: boolean;
   onSelect?: (id: ArticleId) => void;
   onToggleRead?: (id: ArticleId) => void;
@@ -31,6 +34,7 @@ const ArticleListEntry = memo(function ArticleListEntry({
   feedTitle,
   feedId,
   selected,
+  isLast,
   showPreviews,
   onSelect,
   onToggleRead,
@@ -87,6 +91,9 @@ const ArticleListEntry = memo(function ArticleListEntry({
   }
   if (selected) {
     extraClasses.push('GoliathArticleCardSelected');
+  }
+  if (isLast) {
+    extraClasses.push('GoliathArticleCardLast');
   }
 
   return (

@@ -694,7 +694,12 @@
 
    Hovering tints a card as well, and the pointer can only be on one of them,
    so a hovered card is bounded on both sides for as long as it is pointed
-   at. */
+   at.
+
+   The last card in the list is the same case with nothing on the far side of
+   the boundary: below it lies the surface the cards are laid on, which is a
+   different colour again. */
+.GoliathArticleCardLast::after,
 .GoliathArticleCardSelected::after,
 .GoliathArticleCard:has(+ .GoliathArticleCardSelected)::after,
 .GoliathArticleCardBright:has(+ .GoliathArticleCardDimmed)::after,

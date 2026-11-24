@@ -29,10 +29,43 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
     expect(document.querySelector('.GoliathArticleCard')).toBeInTheDocument();
+  });
+
+  it('marks the last card so its divider can span the list', () => {
+    const { rerender } = render(
+      <ArticleListEntry
+        articleView={mockArticleView}
+        favicon={undefined}
+        feedTitle={mockArticleView.feedTitle}
+        feedId={mockArticleView.feedId}
+        selected={false}
+        isLast={false}
+        showPreviews={false}
+      />
+    );
+    expect(
+      document.querySelector('.GoliathArticleCardLast')
+    ).not.toBeInTheDocument();
+
+    rerender(
+      <ArticleListEntry
+        articleView={mockArticleView}
+        favicon={undefined}
+        feedTitle={mockArticleView.feedTitle}
+        feedId={mockArticleView.feedId}
+        selected={false}
+        isLast={true}
+        showPreviews={false}
+      />
+    );
+    expect(
+      document.querySelector('.GoliathArticleCardLast')
+    ).toBeInTheDocument();
   });
 
   it('shows FeedIcon (initials) when no favicon', () => {
@@ -43,6 +76,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -63,6 +97,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -77,6 +112,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -91,6 +127,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -105,6 +142,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -123,6 +161,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         onSelect={onSelect}
       />
@@ -139,6 +178,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -156,6 +196,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         onToggleRead={onToggleRead}
       />
@@ -175,6 +216,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         onSelect={onSelect}
         onToggleRead={onToggleRead}
@@ -194,6 +236,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={true}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -208,6 +251,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -224,6 +268,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={true}
+        isLast={false}
         showPreviews={false}
       />
     );
@@ -243,6 +288,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
       />
@@ -263,6 +309,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
       />
@@ -280,6 +327,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
       />
@@ -297,6 +345,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
       />
@@ -312,6 +361,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
       />
@@ -328,6 +378,7 @@ describe('ArticleListEntry', () => {
         feedTitle={mockArticleView.feedTitle}
         feedId={mockArticleView.feedId}
         selected={false}
+        isLast={false}
         showPreviews={false}
         selectionType={SelectionType.Saved}
         onToggleSave={onToggleSave}
