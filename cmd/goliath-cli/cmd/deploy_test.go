@@ -1,6 +1,8 @@
 package cmd
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -123,5 +125,46 @@ func TestUpgradeNeedsConfirmation(t *testing.T) {
 		if got := upgradeNeedsConfirmation(c.pending); got != c.want {
 			t.Errorf("%s: got %v, want %v", c.name, got, c.want)
 		}
+	}
+}
+
+func TestInstallBinary(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "src")
+	dst := filepath.Join(dir, "nested", "bin", "goliath-cli")
+
+	if err := os.WriteFile(src, []byte("v1"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := installBinary(src, dst); err != nil {
+		t.Fatalf("initial install: %v", err)
+	}
+	got, err := os.ReadFile(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "v1" {
+		t.Errorf("got %q, want %q", got, "v1")
+	}
+	info, err := os.Stat(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.Mode().Perm() != 0755 {
+		t.Errorf("mode = %o, want 755", info.Mode().Perm())
+	}
+
+	if err := os.WriteFile(src, []byte("v2-replaced"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := installBinary(src, dst); err != nil {
+		t.Fatalf("overwrite install: %v", err)
+	}
+	got, err = os.ReadFile(dst)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "v2-replaced" {
+		t.Errorf("got %q, want %q", got, "v2-replaced")
 	}
 }

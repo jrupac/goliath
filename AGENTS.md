@@ -187,7 +187,7 @@ docker-compose --profile debug up   # adds delve debugger on port 40000
 
 ```bash
 make build    # Docker build → ./dist/goliath-cli
-make install  # installs to /usr/local/bin/goliath-cli
+make install  # installs to ~/.local/bin/goliath-cli
 ```
 
 CLI commands: user management (`add-user`, `list-users`, `delete-user`,

@@ -3,6 +3,7 @@ package cmd
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strconv"
 	"syscall"
@@ -330,14 +331,28 @@ func runUpgrade(o upgradeOptions) {
 		fmt.Println("To return to the previous deploy:")
 		fmt.Printf("  goliath-cli rollback --env %s%s\n", o.env, databaseFlagSuffix())
 	}
-	if installed, differs := installedCLIDiffers(); differs {
+	if _, differs := installedCLIDiffers(); differs {
 		fmt.Println()
-		if installed == "" {
-			fmt.Println("goliath-cli is not on the PATH. Install this build with:")
-		} else {
-			fmt.Printf("%s is not this build. Install it with:\n", installed)
+		target, err := defaultCLIInstallPath()
+		if err == nil {
+			if self, selfErr := os.Executable(); selfErr == nil {
+				err = installBinary(self, target)
+			} else {
+				err = selfErr
+			}
 		}
-		fmt.Println("  sudo make install")
+		if err != nil {
+			fmt.Printf("Could not install goliath-cli: %v\n", err)
+			fmt.Println("Install this build with:")
+			fmt.Println("  make install")
+		} else {
+			fmt.Printf("Installed goliath-cli to %s.\n", target)
+			if onPath, err := exec.LookPath("goliath-cli"); err != nil {
+				fmt.Printf("Note: %s is not on your PATH.\n", filepath.Dir(target))
+			} else if !samePath(onPath, target) {
+				fmt.Printf("Note: %s comes earlier on your PATH and will shadow %s.\n", onPath, target)
+			}
+		}
 	}
 }
 

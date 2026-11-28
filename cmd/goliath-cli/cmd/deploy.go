@@ -392,6 +392,67 @@ func installedCLIDiffers() (string, bool) {
 	return installed, !bytes.Equal(a, b)
 }
 
+func defaultCLIInstallPath() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, ".local", "bin", "goliath-cli"), nil
+}
+
+// installBinary copies src to dst with executable permissions, replacing dst
+// atomically via a temporary file in the same directory so a running binary
+// at dst is never truncated in place.
+func installBinary(src, dst string) error {
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+
+	dir := filepath.Dir(dst)
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		return err
+	}
+
+	tmp, err := os.CreateTemp(dir, ".goliath-cli-*")
+	if err != nil {
+		return err
+	}
+	tmpPath := tmp.Name()
+	cleanup := func() {
+		_ = tmp.Close()
+		_ = os.Remove(tmpPath)
+	}
+
+	if _, err := io.Copy(tmp, in); err != nil {
+		cleanup()
+		return err
+	}
+	if err := tmp.Chmod(0755); err != nil {
+		cleanup()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		_ = os.Remove(tmpPath)
+		return err
+	}
+	if err := os.Rename(tmpPath, dst); err != nil {
+		_ = os.Remove(tmpPath)
+		return err
+	}
+	return nil
+}
+
+func samePath(a, b string) bool {
+	fiA, errA := os.Stat(a)
+	fiB, errB := os.Stat(b)
+	if errA == nil && errB == nil {
+		return os.SameFile(fiA, fiB)
+	}
+	return filepath.Clean(a) == filepath.Clean(b)
+}
+
 // confirmOrExit asks for a word to be typed before going on, unless told not
 // to ask.
 func confirmOrExit(yes bool, word string) {
