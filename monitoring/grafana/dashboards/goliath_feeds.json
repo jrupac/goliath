@@ -3,10 +3,7 @@
     "list": [
       {
         "builtIn": 1,
-        "datasource": {
-          "type": "datasource",
-          "uid": "grafana"
-        },
+        "datasource": { "type": "datasource", "uid": "grafana" },
         "enable": true,
         "hide": true,
         "name": "Annotations & Alerts",
@@ -16,7 +13,8 @@
   },
   "editable": true,
   "fiscalYearStartMonth": 0,
-  "graphTooltip": 1,
+  "graphTooltip": 0,
+  "id": null,
   "links": [],
   "liveNow": false,
   "panels": [
@@ -24,397 +22,365 @@
       "collapsed": false,
       "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 },
       "id": 1,
-      "title": "Feed Fetching",
+      "title": "Overview",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 0,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "stepAfter",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "blue", "value": null }]
           },
-          "mappings": [],
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 1 },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "count(feed_fetch_interval_seconds{username=\"$username\"}) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Subscribed Feeds",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 1 },
+              { "color": "red", "value": 5 }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 1 },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "count(feed_fetch_consecutive_failures{username=\"$username\"} > 0) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Failing Feeds",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [{ "color": "green", "value": null }]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 1 },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum(increase(feed_fetch_stats_total{username=\"$username\", stat=\"inserted\"}[$__range])) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Articles Inserted",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "blue", "value": null }]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 1 },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum(increase(feed_fetch_attempts_total{username=\"$username\"}[$__range])) or vector(0)",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Feed Polls",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "green", "value": null }]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 1 },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "feed_fetch_queued",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Scheduled Queue",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 5 },
+              { "color": "red", "value": 30 }
+            ]
           },
           "unit": "s"
         },
         "overrides": []
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 1 },
-      "id": 2,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "Prometheus" },
-          "editorMode": "code",
-          "expr": "feed_fetch_interval_seconds{username=\"$username\", feed_title=~\"$feed_title\"}",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Adaptive Fetch Intervals",
-      "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "Prometheus" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 9 },
-      "id": 5,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "Prometheus" },
-          "editorMode": "code",
-          "expr": "increase(feed_fetch_attempts_total{username=\"$username\", feed_title=~\"$feed_title\"}[1h])",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Feed Polls (1h window)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "Prometheus" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 17 },
-      "id": 6,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "Prometheus" },
-          "editorMode": "code",
-          "expr": "increase(feed_fetch_stats_total{username=\"$username\", feed_title=~\"$feed_title\", stat=\"inserted\"}[5m])",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "New Articles Inserted",
-      "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "Prometheus" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 5,
-            "gradientMode": "none",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 25 },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 },
       "id": 7,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "increase(feed_fetch_stats_total{username=\"$username\", feed_title=~\"$feed_title\", stat=\"too_old\"}[1h])",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(feed_fetch_schedule_lag_seconds_bucket[15m])))",
+          "instant": true,
+          "range": false,
           "refId": "A"
         }
       ],
-      "title": "Articles Filtered — too_old (1h window)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "Prometheus" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 5,
-            "gradientMode": "none",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 25 },
-      "id": 12,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "Prometheus" },
-          "editorMode": "code",
-          "expr": "increase(feed_fetch_stats_total{username=\"$username\", feed_title=~\"$feed_title\", stat=\"muted\"}[1h])",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Articles Filtered — muted (1h window)",
-      "type": "timeseries"
-    },
-    {
-      "datasource": { "type": "prometheus", "uid": "Prometheus" },
-      "fieldConfig": {
-        "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 5,
-            "gradientMode": "none",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
-          "unit": "short"
-        },
-        "overrides": []
-      },
-      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 25 },
-      "id": 13,
-      "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
-      },
-      "targets": [
-        {
-          "datasource": { "type": "prometheus", "uid": "Prometheus" },
-          "editorMode": "code",
-          "expr": "increase(feed_fetch_stats_total{username=\"$username\", feed_title=~\"$feed_title\", stat=\"retrieval_cache_hit\"}[1h])",
-          "legendFormat": "{{feed_title}}",
-          "range": true,
-          "refId": "A"
-        }
-      ],
-      "title": "Articles Filtered — retrieval_cache_hit (1h window)",
-      "type": "timeseries"
+      "title": "Schedule Lag (p95)",
+      "type": "stat"
     },
     {
       "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 26 },
-      "id": 8,
-      "title": "Reading Activity",
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 },
+      "id": 10,
+      "title": "Reading Activity ($window)",
       "type": "row"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "orange", "value": null },
+              { "color": "green", "value": 1 }
+            ]
           },
-          "mappings": [],
+          "unit": "d"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 0, "y": 6 },
+      "id": 11,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "reading_activity_streak_days{username=\"$username\", kind=\"current\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Current Streak",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "purple", "value": null }]
+          },
+          "unit": "d"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 4, "y": 6 },
+      "id": 12,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "reading_activity_streak_days{username=\"$username\", kind=\"longest\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Longest Streak",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [{ "color": "blue", "value": null }]
+          },
+          "unit": "d"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 8, "y": 6 },
+      "id": 13,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "reading_activity_active_days{username=\"$username\", window=\"$window\"}",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Active Reading Days ($window)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [{ "color": "green", "value": null }]
@@ -423,96 +389,202 @@
         },
         "overrides": []
       },
-      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 27 },
-      "id": 9,
+      "gridPos": { "h": 4, "w": 4, "x": 12, "y": 6 },
+      "id": 14,
       "options": {
-        "legend": {
-          "calcs": ["lastNotNull"],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "sum without(hour_of_day, day_of_week) (increase(articles_marked_read_total{username=\"$username\", scope=\"individual\", hour_of_day!=\"\"}[5m]))",
-          "legendFormat": "Individual",
-          "range": true,
+          "expr": "reading_activity_total{username=\"$username\", window=\"$window\", scope=\"individual\"}",
+          "instant": true,
+          "range": false,
           "refId": "A"
+        }
+      ],
+      "title": "Individual Reads ($window)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Fraction of marked-read articles read individually rather than bulk-cleared.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "red", "value": null },
+              { "color": "yellow", "value": 0.3 },
+              { "color": "green", "value": 0.6 }
+            ]
+          },
+          "unit": "percentunit"
         },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 16, "y": 6 },
+      "id": 15,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
+      },
+      "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "sum without(hour_of_day, day_of_week) (increase(articles_marked_read_total{username=\"$username\", scope=~\"feed|folder\", hour_of_day!=\"\"}[5m]))",
-          "legendFormat": "Bulk ({{scope}})",
-          "range": true,
-          "refId": "B"
+          "expr": "reading_activity_total{username=\"$username\", window=\"$window\", scope=\"individual\"} / clamp_min(reading_activity_total{username=\"$username\", window=\"$window\", scope=\"individual\"} + reading_activity_total{username=\"$username\", window=\"$window\", scope=\"bulk\"}, 1)",
+          "instant": true,
+          "range": false,
+          "refId": "A"
         }
       ],
-      "title": "Read Events — Individual vs. Bulk",
-      "type": "timeseries"
+      "title": "Individual Share ($window)",
+      "type": "stat"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "palette-classic" },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
-          },
-          "mappings": [],
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
+            "steps": [{ "color": "yellow", "value": null }]
           },
           "unit": "short"
         },
         "overrides": []
       },
-      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 27 },
-      "id": 10,
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 6 },
+      "id": 16,
       "options": {
-        "legend": {
-          "calcs": ["lastNotNull"],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "textMode": "auto"
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "increase(articles_saved_total{username=\"$username\"}[1h])",
-          "legendFormat": "Saves (1h window)",
-          "range": true,
+          "expr": "reading_activity_total{username=\"$username\", window=\"$window\", scope=\"saved\"}",
+          "instant": true,
+          "range": false,
           "refId": "A"
         }
       ],
-      "title": "Saved Articles",
-      "type": "timeseries"
+      "title": "Saved ($window)",
+      "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Individual articles read by day of week and hour of day (local time).",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-greens" },
+          "custom": {
+            "align": "center",
+            "cellOptions": { "mode": "gradient", "type": "color-background" },
+            "inspect": false,
+            "minWidth": 38
+          },
+          "decimals": 0,
+          "mappings": [
+            {
+              "options": { "0": { "color": "transparent", "index": 0, "text": "" } },
+              "type": "value"
+            }
+          ],
+          "min": 0
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "day_of_week\\hour_of_day" },
+            "properties": [
+              { "id": "displayName", "value": "Day" },
+              { "id": "custom.width", "value": 80 },
+              { "id": "custom.align", "value": "left" },
+              { "id": "custom.cellOptions", "value": { "type": "auto" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1-Mon": { "index": 0, "text": "Mon" },
+                      "2-Tue": { "index": 1, "text": "Tue" },
+                      "3-Wed": { "index": 2, "text": "Wed" },
+                      "4-Thu": { "index": 3, "text": "Thu" },
+                      "5-Fri": { "index": 4, "text": "Fri" },
+                      "6-Sat": { "index": 5, "text": "Sat" },
+                      "7-Sun": { "index": 6, "text": "Sun" }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 10 },
+      "id": 17,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "reading_activity_heatmap{username=\"$username\", window=\"$window\"}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Reading Heatmap — Day × Hour ($window)",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": { "include": { "names": ["day_of_week", "hour_of_day", "Value"] } }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "fields": [
+              { "desc": false, "displayName": "day_of_week" },
+              { "desc": false, "displayName": "hour_of_day" }
+            ]
+          }
+        },
+        {
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "hour_of_day",
+            "emptyValue": "zero",
+            "rowField": "day_of_week",
+            "valueField": "Value"
+          }
+        }
+      ],
+      "type": "table"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
@@ -520,23 +592,11 @@
         "defaults": {
           "color": { "mode": "palette-classic" },
           "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
             "fillOpacity": 80,
             "gradientMode": "none",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "lineWidth": 1,
-            "scaleDistribution": { "type": "linear" },
-            "thresholdsStyle": { "mode": "off" }
+            "lineWidth": 1
           },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
+          "decimals": 0,
           "unit": "short"
         },
         "overrides": [
@@ -547,33 +607,33 @@
                 "id": "mappings",
                 "value": [
                   {
-                    "type": "value",
                     "options": {
-                      "00": { "text": "12 AM", "index": 0 },
-                      "01": { "text": "1 AM", "index": 1 },
-                      "02": { "text": "2 AM", "index": 2 },
-                      "03": { "text": "3 AM", "index": 3 },
-                      "04": { "text": "4 AM", "index": 4 },
-                      "05": { "text": "5 AM", "index": 5 },
-                      "06": { "text": "6 AM", "index": 6 },
-                      "07": { "text": "7 AM", "index": 7 },
-                      "08": { "text": "8 AM", "index": 8 },
-                      "09": { "text": "9 AM", "index": 9 },
-                      "10": { "text": "10 AM", "index": 10 },
-                      "11": { "text": "11 AM", "index": 11 },
-                      "12": { "text": "12 PM", "index": 12 },
-                      "13": { "text": "1 PM", "index": 13 },
-                      "14": { "text": "2 PM", "index": 14 },
-                      "15": { "text": "3 PM", "index": 15 },
-                      "16": { "text": "4 PM", "index": 16 },
-                      "17": { "text": "5 PM", "index": 17 },
-                      "18": { "text": "6 PM", "index": 18 },
-                      "19": { "text": "7 PM", "index": 19 },
-                      "20": { "text": "8 PM", "index": 20 },
-                      "21": { "text": "9 PM", "index": 21 },
-                      "22": { "text": "10 PM", "index": 22 },
-                      "23": { "text": "11 PM", "index": 23 }
-                    }
+                      "00": { "index": 0, "text": "12a" },
+                      "01": { "index": 1, "text": "1a" },
+                      "02": { "index": 2, "text": "2a" },
+                      "03": { "index": 3, "text": "3a" },
+                      "04": { "index": 4, "text": "4a" },
+                      "05": { "index": 5, "text": "5a" },
+                      "06": { "index": 6, "text": "6a" },
+                      "07": { "index": 7, "text": "7a" },
+                      "08": { "index": 8, "text": "8a" },
+                      "09": { "index": 9, "text": "9a" },
+                      "10": { "index": 10, "text": "10a" },
+                      "11": { "index": 11, "text": "11a" },
+                      "12": { "index": 12, "text": "12p" },
+                      "13": { "index": 13, "text": "1p" },
+                      "14": { "index": 14, "text": "2p" },
+                      "15": { "index": 15, "text": "3p" },
+                      "16": { "index": 16, "text": "4p" },
+                      "17": { "index": 17, "text": "5p" },
+                      "18": { "index": 18, "text": "6p" },
+                      "19": { "index": 19, "text": "7p" },
+                      "20": { "index": 20, "text": "8p" },
+                      "21": { "index": 21, "text": "9p" },
+                      "22": { "index": 22, "text": "10p" },
+                      "23": { "index": 23, "text": "11p" }
+                    },
+                    "type": "value"
                   }
                 ]
               }
@@ -581,51 +641,37 @@
           }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 34 },
-      "id": 11,
+      "gridPos": { "h": 7, "w": 15, "x": 0, "y": 19 },
+      "id": 18,
       "options": {
-        "barRadius": 0,
-        "barWidth": 0.9,
-        "fullHighlight": false,
-        "groupWidth": 0.7,
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
+        "barWidth": 0.85,
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
         "orientation": "auto",
         "showValue": "auto",
         "stacking": "none",
         "tooltip": { "mode": "single", "sort": "none" },
-        "xField": "hour_of_day",
-        "xTickLabelRotation": 0,
-        "xTickLabelSpacing": 0
+        "xField": "hour_of_day"
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "sum by (hour_of_day) (increase(articles_marked_read_total{username=\"$username\", scope=\"individual\", hour_of_day!=\"\"}[$__range]))",
+          "expr": "sum by (hour_of_day) (reading_activity_heatmap{username=\"$username\", window=\"$window\"})",
           "format": "table",
           "instant": true,
           "range": false,
           "refId": "A"
         }
       ],
-      "title": "Reading Activity by Hour of Day",
+      "title": "By Hour of Day ($window)",
       "transformations": [
         {
           "id": "filterFieldsByName",
-          "options": {
-            "include": { "names": ["hour_of_day", "Value"] }
-          }
+          "options": { "include": { "names": ["hour_of_day", "Value"] } }
         },
         {
           "id": "sortBy",
-          "options": {
-            "fields": [{ "displayName": "hour_of_day", "desc": false }]
-          }
+          "options": { "fields": [{ "desc": false, "displayName": "hour_of_day" }] }
         }
       ],
       "type": "barchart"
@@ -636,23 +682,11 @@
         "defaults": {
           "color": { "mode": "palette-classic" },
           "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
             "fillOpacity": 80,
             "gradientMode": "none",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "lineWidth": 1,
-            "scaleDistribution": { "type": "linear" },
-            "thresholdsStyle": { "mode": "off" }
+            "lineWidth": 1
           },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
+          "decimals": 0,
           "unit": "short"
         },
         "overrides": [
@@ -663,16 +697,16 @@
                 "id": "mappings",
                 "value": [
                   {
-                    "type": "value",
                     "options": {
-                      "1-Mon": { "text": "Monday", "index": 0 },
-                      "2-Tue": { "text": "Tuesday", "index": 1 },
-                      "3-Wed": { "text": "Wednesday", "index": 2 },
-                      "4-Thu": { "text": "Thursday", "index": 3 },
-                      "5-Fri": { "text": "Friday", "index": 4 },
-                      "6-Sat": { "text": "Saturday", "index": 5 },
-                      "7-Sun": { "text": "Sunday", "index": 6 }
-                    }
+                      "1-Mon": { "index": 0, "text": "Mon" },
+                      "2-Tue": { "index": 1, "text": "Tue" },
+                      "3-Wed": { "index": 2, "text": "Wed" },
+                      "4-Thu": { "index": 3, "text": "Thu" },
+                      "5-Fri": { "index": 4, "text": "Fri" },
+                      "6-Sat": { "index": 5, "text": "Sat" },
+                      "7-Sun": { "index": 6, "text": "Sun" }
+                    },
+                    "type": "value"
                   }
                 ]
               }
@@ -680,61 +714,112 @@
           }
         ]
       },
-      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 42 },
-      "id": 14,
+      "gridPos": { "h": 7, "w": 9, "x": 15, "y": 19 },
+      "id": 19,
       "options": {
-        "barRadius": 0,
-        "barWidth": 0.9,
-        "fullHighlight": false,
-        "groupWidth": 0.7,
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false
-        },
+        "barWidth": 0.8,
+        "legend": { "displayMode": "list", "placement": "bottom", "showLegend": false },
         "orientation": "auto",
         "showValue": "auto",
         "stacking": "none",
         "tooltip": { "mode": "single", "sort": "none" },
-        "xField": "day_of_week",
-        "xTickLabelRotation": 0,
-        "xTickLabelSpacing": 0
+        "xField": "day_of_week"
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "sum by (day_of_week) (increase(articles_marked_read_total{username=\"$username\", scope=\"individual\", day_of_week!=\"\"}[$__range]))",
+          "expr": "sum by (day_of_week) (reading_activity_heatmap{username=\"$username\", window=\"$window\"})",
           "format": "table",
           "instant": true,
           "range": false,
           "refId": "A"
         }
       ],
-      "title": "Reading Activity by Day of Week",
+      "title": "By Day of Week ($window)",
       "transformations": [
         {
           "id": "filterFieldsByName",
-          "options": {
-            "include": { "names": ["day_of_week", "Value"] }
-          }
+          "options": { "include": { "names": ["day_of_week", "Value"] } }
         },
         {
           "id": "sortBy",
-          "options": {
-            "fields": [{ "displayName": "day_of_week", "desc": false }]
-          }
+          "options": { "fields": [{ "desc": false, "displayName": "day_of_week" }] }
         }
       ],
       "type": "barchart"
     },
     {
-      "collapsed": false,
-      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 50 },
-      "id": 15,
-      "title": "Feed Errors",
-      "type": "row"
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-greens" },
+          "decimals": 0,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 26 },
+      "id": 20,
+      "options": {
+        "displayMode": "gradient",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"individual\"}) > 0)",
+          "instant": true,
+          "legendFormat": "{{feed_title}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Top Feeds — Individual Reads ($window)",
+      "type": "bargauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-YlRd" },
+          "decimals": 0,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 26 },
+      "id": 21,
+      "options": {
+        "displayMode": "gradient",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"bulk\"}) > 0)",
+          "instant": true,
+          "legendFormat": "{{feed_title}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Top Feeds — Bulk Marked Read ($window)",
+      "type": "bargauge"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
@@ -742,70 +827,608 @@
         "defaults": {
           "color": { "mode": "palette-classic" },
           "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "opacity",
-            "hideFrom": { "legend": false, "tooltip": false, "viz": false },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 5,
-            "scaleDistribution": { "type": "linear" },
-            "showPoints": "auto",
-            "spanNulls": true,
-            "stacking": { "group": "A", "mode": "none" },
-            "thresholdsStyle": { "mode": "off" }
+            "drawStyle": "bars",
+            "fillOpacity": 75,
+            "lineWidth": 1,
+            "stacking": { "group": "A", "mode": "normal" }
           },
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [{ "color": "green", "value": null }]
-          },
+          "decimals": 0,
+          "min": 0,
           "unit": "short"
         },
         "overrides": []
       },
-      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 51 },
-      "id": 3,
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 26 },
+      "id": 22,
       "options": {
-        "legend": {
-          "calcs": [],
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": { "mode": "multi", "sort": "none" }
+        "legend": { "calcs": ["sum"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
       },
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "rate(feed_fetch_errors_total{username=\"$username\", feed_title=~\"$feed_title\"}[5m]) > 0",
-          "legendFormat": "{{feed_title}}",
+          "expr": "increase(articles_marked_read_total{username=\"$username\", scope=\"individual\"}[1h])",
+          "legendFormat": "Individual",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "increase(articles_marked_read_total{username=\"$username\", scope=\"feed\"}[1h])",
+          "legendFormat": "Bulk (feed)",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "increase(articles_marked_read_total{username=\"$username\", scope=\"folder\"}[1h])",
+          "legendFormat": "Bulk (folder)",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Recent Read Events (1h buckets)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Sort by Individual % ascending or Bulk descending to spot feeds you mostly bulk-clear without reading.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "auto", "cellOptions": { "type": "auto" }, "filterable": true, "inspect": false },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Individual %" },
+            "properties": [
+              { "id": "unit", "value": "percentunit" },
+              { "id": "decimals", "value": 1 },
+              { "id": "min", "value": 0 },
+              { "id": "max", "value": 1 },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "red", "value": null },
+                    { "color": "yellow", "value": 0.3 },
+                    { "color": "green", "value": 0.6 }
+                  ]
+                }
+              },
+              { "id": "custom.cellOptions", "value": { "mode": "gradient", "type": "gauge" } }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 34 },
+      "id": 23,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true,
+        "sortBy": [{ "desc": true, "displayName": "Individual" }]
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"individual\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"bulk\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"individual\"}) / clamp_min(sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=~\"individual|bulk\"}), 1)",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (reading_activity_by_feed{username=\"$username\", window=\"$window\", scope=\"saved\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "D"
+        }
+      ],
+      "title": "Per-Feed Reading Engagement ($window)",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": { "byField": "feed_title", "mode": "outer" }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true
+            },
+            "indexByName": {
+              "feed_title": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Value #D": 4
+            },
+            "renameByName": {
+              "Value #A": "Individual",
+              "Value #B": "Bulk",
+              "Value #C": "Individual %",
+              "Value #D": "Saved",
+              "feed_title": "Feed"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 43 },
+      "id": 30,
+      "title": "Feed Fetching & Scheduler",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Distribution of current adaptive fetch intervals across all subscribed feeds.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": { "fillOpacity": 80, "gradientMode": "none", "lineWidth": 1 },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 44 },
+      "id": 31,
+      "options": {
+        "bucketOffset": 0,
+        "combine": false,
+        "fillOpacity": 80,
+        "gradientMode": "none",
+        "legend": { "calcs": [], "displayMode": "list", "placement": "bottom", "showLegend": false },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "feed_fetch_interval_seconds{username=\"$username\"}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Adaptive Fetch Interval Distribution",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": { "include": { "names": ["Value"] } }
+        }
+      ],
+      "type": "histogram"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "10th, 50th (median), and 90th percentile fetch intervals across all feeds over time.",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "min": 0,
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 44 },
+      "id": 32,
+      "options": {
+        "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "quantile(0.10, feed_fetch_interval_seconds{username=\"$username\"})",
+          "legendFormat": "p10 (fastest)",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "quantile(0.50, feed_fetch_interval_seconds{username=\"$username\"})",
+          "legendFormat": "p50 (median)",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "quantile(0.90, feed_fetch_interval_seconds{username=\"$username\"})",
+          "legendFormat": "p90 (slowest)",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Adaptive Fetch Interval Percentiles",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Aggregate item outcomes across all feeds (1h rolling window).",
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 35,
+            "lineInterpolation": "smooth",
+            "lineWidth": 1,
+            "showPoints": "never",
+            "stacking": { "group": "A", "mode": "normal" }
+          },
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 52 },
+      "id": 33,
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (stat) (increase(feed_fetch_stats_total{username=\"$username\", stat!=\"total\"}[1h]))",
+          "legendFormat": "{{stat}}",
           "range": true,
           "refId": "A"
         }
       ],
-      "title": "Fetch Error Rate (Active Errors)",
+      "title": "Item Dispositions Across All Feeds (1h window)",
       "type": "timeseries"
     },
     {
       "datasource": { "type": "prometheus", "uid": "Prometheus" },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "thresholds" },
+          "color": { "mode": "palette-classic" },
           "custom": {
-            "align": "auto",
-            "cellOptions": { "type": "auto" },
-            "inspect": false
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "showPoints": "never"
           },
-          "mappings": [],
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Schedule lag p95" },
+            "properties": [
+              { "id": "unit", "value": "s" },
+              { "id": "custom.axisPlacement", "value": "right" }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 52 },
+      "id": 34,
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "desc" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "feed_fetch_running",
+          "legendFormat": "Running fetches",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum(increase(feed_fetch_attempts_total{username=\"$username\"}[1h]))",
+          "legendFormat": "Polls / hr",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(feed_fetch_schedule_lag_seconds_bucket[5m])))",
+          "legendFormat": "Schedule lag p95",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Scheduler Throughput & Lag",
+      "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-BlPu" },
+          "decimals": 0,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 60 },
+      "id": 35,
+      "options": {
+        "displayMode": "gradient",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (feed_title) (increase(feed_fetch_stats_total{username=\"$username\", stat=\"inserted\"}[$__range])) > 0)",
+          "instant": true,
+          "legendFormat": "{{feed_title}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Top 10 Feeds — New Articles",
+      "type": "bargauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-YlRd" },
+          "decimals": 0,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 60 },
+      "id": 36,
+      "options": {
+        "displayMode": "gradient",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (feed_title) (increase(feed_fetch_stats_total{username=\"$username\", stat=\"muted\"}[$__range])) > 0)",
+          "instant": true,
+          "legendFormat": "{{feed_title}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Top 10 Feeds — Muted",
+      "type": "bargauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "continuous-BlYlRd" },
+          "decimals": 0,
+          "min": 0,
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 60 },
+      "id": 37,
+      "options": {
+        "displayMode": "gradient",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "topk(10, sum by (feed_title) (increase(feed_fetch_attempts_total{username=\"$username\"}[$__range])) > 0)",
+          "instant": true,
+          "legendFormat": "{{feed_title}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Top 10 Feeds — Most Polled",
+      "type": "bargauge"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "description": "Searchable, sortable summary across every subscribed feed.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "align": "auto", "cellOptions": { "type": "auto" }, "filterable": true, "inspect": false },
+          "decimals": 0
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Interval" },
+            "properties": [{ "id": "unit", "value": "s" }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Failures" },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    { "color": "green", "value": null },
+                    { "color": "orange", "value": 1 },
+                    { "color": "red", "value": 5 }
+                  ]
+                }
+              },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
+            ]
+          }
+        ]
+      },
+      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 68 },
+      "id": 38,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true,
+        "sortBy": [{ "desc": true, "displayName": "Inserted" }]
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "avg by (feed_title) (feed_fetch_interval_seconds{username=\"$username\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (increase(feed_fetch_attempts_total{username=\"$username\"}[$__range]))",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (increase(feed_fetch_stats_total{username=\"$username\", stat=\"inserted\"}[$__range]))",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "sum by (feed_title) (increase(feed_fetch_stats_total{username=\"$username\", stat=\"muted\"}[$__range]))",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "max by (feed_title) (feed_fetch_consecutive_failures{username=\"$username\"})",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "refId": "E"
+        }
+      ],
+      "title": "All Feeds Fetch Summary",
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": { "byField": "feed_title", "mode": "outer" }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true
+            },
+            "indexByName": {
+              "feed_title": 0,
+              "Value #A": 1,
+              "Value #B": 2,
+              "Value #C": 3,
+              "Value #D": 4,
+              "Value #E": 5
+            },
+            "renameByName": {
+              "Value #A": "Interval",
+              "Value #B": "Polls",
+              "Value #C": "Inserted",
+              "Value #D": "Muted",
+              "Value #E": "Failures",
+              "feed_title": "Feed"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 77 },
+      "id": 40,
+      "title": "Feed Errors",
+      "type": "row"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "custom": { "align": "auto", "cellOptions": { "type": "auto" }, "filterable": true, "inspect": false },
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -818,13 +1441,11 @@
         "overrides": [
           {
             "matcher": { "id": "byName", "options": "Value" },
-            "properties": [
-              { "id": "displayName", "value": "Consecutive Failures" }
-            ]
+            "properties": [{ "id": "displayName", "value": "Consecutive Failures" }]
           },
           {
             "matcher": { "id": "byName", "options": "feed_title" },
-            "properties": [{ "id": "displayName", "value": "Feed Title" }]
+            "properties": [{ "id": "displayName", "value": "Feed" }]
           },
           {
             "matcher": { "id": "byName", "options": "feed_url" },
@@ -832,25 +1453,19 @@
           }
         ]
       },
-      "gridPos": { "h": 9, "w": 24, "x": 0, "y": 60 },
-      "id": 4,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 78 },
+      "id": 41,
       "options": {
         "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": [],
-          "reducer": ["sum"],
-          "show": false
-        },
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
         "showHeader": true,
         "sortBy": [{ "desc": true, "displayName": "Consecutive Failures" }]
       },
-      "pluginVersion": "10.4.1",
       "targets": [
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "feed_fetch_consecutive_failures{username=\"$username\", feed_title=~\"$feed_title\"} > 0",
+          "expr": "feed_fetch_consecutive_failures{username=\"$username\"} > 0",
           "format": "table",
           "instant": true,
           "range": false,
@@ -861,32 +1476,146 @@
       "transformations": [
         {
           "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "names": [
-                "Time",
-                "feed_id",
-                "feed_title",
-                "feed_url",
-                "username",
-                "Value"
-              ]
-            }
-          }
+          "options": { "include": { "names": ["feed_title", "feed_url", "Value"] } }
         }
       ],
       "type": "table"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "min": 0,
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 78 },
+      "id": 42,
+      "options": {
+        "legend": { "calcs": ["max"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "editorMode": "code",
+          "expr": "rate(feed_fetch_errors_total{username=\"$username\"}[5m]) > 0",
+          "legendFormat": "{{feed_title}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Fetch Error Rate (Active)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": true,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 86 },
+      "id": 50,
+      "panels": [
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "palette-classic" },
+              "custom": {
+                "drawStyle": "line",
+                "fillOpacity": 10,
+                "lineInterpolation": "stepAfter",
+                "lineWidth": 2,
+                "showPoints": "auto"
+              },
+              "min": 0,
+              "unit": "s"
+            },
+            "overrides": []
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 87 },
+          "id": 51,
+          "options": {
+            "legend": { "calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+            "tooltip": { "mode": "single", "sort": "none" }
+          },
+          "targets": [
+            {
+              "datasource": { "type": "prometheus", "uid": "Prometheus" },
+              "editorMode": "code",
+              "expr": "feed_fetch_interval_seconds{username=\"$username\", feed_title=\"$feed_title\"}",
+              "legendFormat": "Interval",
+              "range": true,
+              "refId": "A"
+            }
+          ],
+          "title": "Fetch Interval — $feed_title",
+          "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "Prometheus" },
+          "fieldConfig": {
+            "defaults": {
+              "color": { "mode": "palette-classic" },
+              "custom": {
+                "drawStyle": "line",
+                "fillOpacity": 15,
+                "lineInterpolation": "smooth",
+                "lineWidth": 2,
+                "showPoints": "never"
+              },
+              "min": 0,
+              "unit": "short"
+            },
+            "overrides": []
+          },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 87 },
+          "id": 52,
+          "options": {
+            "legend": { "calcs": ["sum"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+            "tooltip": { "mode": "multi", "sort": "desc" }
+          },
+          "targets": [
+            {
+              "datasource": { "type": "prometheus", "uid": "Prometheus" },
+              "editorMode": "code",
+              "expr": "increase(feed_fetch_attempts_total{username=\"$username\", feed_title=\"$feed_title\"}[1h])",
+              "legendFormat": "Polls (1h)",
+              "range": true,
+              "refId": "A"
+            },
+            {
+              "datasource": { "type": "prometheus", "uid": "Prometheus" },
+              "editorMode": "code",
+              "expr": "sum by (stat) (increase(feed_fetch_stats_total{username=\"$username\", feed_title=\"$feed_title\", stat!=\"total\"}[1h]))",
+              "legendFormat": "{{stat}} (1h)",
+              "range": true,
+              "refId": "B"
+            }
+          ],
+          "title": "Polls & Dispositions — $feed_title",
+          "type": "timeseries"
+        }
+      ],
+      "title": "Single Feed Inspector — $feed_title",
+      "type": "row"
     }
   ],
-  "refresh": "5s",
+  "refresh": "1m",
   "schemaVersion": 39,
-  "tags": [],
+  "tags": ["goliath", "feeds"],
   "templating": {
     "list": [
       {
         "current": {},
         "datasource": { "type": "prometheus", "uid": "Prometheus" },
-        "definition": "label_values(feed_fetch_interval_seconds, username)",
+        "definition": "label_values(articles_marked_read_total, username)",
         "hide": 0,
         "includeAll": false,
         "label": "User",
@@ -894,7 +1623,7 @@
         "name": "username",
         "options": [],
         "query": {
-          "query": "label_values(feed_fetch_interval_seconds, username)",
+          "query": "label_values(articles_marked_read_total, username)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,
@@ -904,13 +1633,29 @@
         "type": "query"
       },
       {
+        "current": { "selected": true, "text": "30d", "value": "30d" },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Reading Window",
+        "multi": false,
+        "name": "window",
+        "options": [
+          { "selected": true, "text": "30d", "value": "30d" },
+          { "selected": false, "text": "180d", "value": "180d" },
+          { "selected": false, "text": "365d", "value": "365d" },
+          { "selected": false, "text": "all", "value": "all" }
+        ],
+        "query": "30d,180d,365d,all",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
         "current": {},
         "datasource": { "type": "prometheus", "uid": "Prometheus" },
         "definition": "label_values(feed_fetch_interval_seconds{username=\"$username\"}, feed_title)",
         "hide": 0,
-        "includeAll": true,
-        "allValue": ".+",
-        "label": "Feed",
+        "includeAll": false,
+        "label": "Inspect Feed",
         "multi": false,
         "name": "feed_title",
         "options": [],
@@ -926,11 +1671,11 @@
       }
     ]
   },
-  "time": { "from": "now-7d", "to": "now" },
+  "time": { "from": "now-24h", "to": "now" },
   "timepicker": {},
   "timezone": "America/New_York",
   "title": "Goliath Feed Fetching Dashboard",
   "uid": "goliath-feed-fetching-dashboard",
-  "version": 8,
+  "version": 9,
   "weekStart": ""
 }
