@@ -2,7 +2,7 @@ package utils
 
 import (
 	"encoding/json"
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"net/http"
 	"net/http/httputil"
 	"time"

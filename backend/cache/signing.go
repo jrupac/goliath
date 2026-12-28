@@ -8,7 +8,7 @@ import (
 	"flag"
 	"net/url"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 )
 
 var imageProxyKey = flag.String("imageProxyKey", "",

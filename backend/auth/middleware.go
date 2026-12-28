@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/http"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/goliath/storage"
 )

@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	log "github.com/golang/glog"
 	"github.com/jrupac/goliath/cache"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/goliath/storage"
 	"github.com/jrupac/goliath/utils"

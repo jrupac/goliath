@@ -14,13 +14,13 @@ import (
 	"syscall"
 	"time"
 
-	log "github.com/golang/glog"
 	"github.com/jrupac/goliath/admin"
 	"github.com/jrupac/goliath/api"
 	"github.com/jrupac/goliath/auth"
 	"github.com/jrupac/goliath/cache"
 	"github.com/jrupac/goliath/fetch"
 	"github.com/jrupac/goliath/jsonsafe"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/opml"
 	"github.com/jrupac/goliath/schema"
 	"github.com/jrupac/goliath/storage"
@@ -44,6 +44,12 @@ var (
 	// Only for use in unusual cases when running a binary against a different schema version.
 	skipSchemaCheck = flag.Bool("skipSchemaCheck", false,
 		"Start even if the database's schema version says this binary cannot run on it.")
+	verbosity = flag.Int("v", 0,
+		"Verbosity of logging. Anything higher than v=1 outputs a large volume of logs.")
+	// Logs always go to stderr. The flag is still accepted so that a
+	// config file setting it does not stop the server from starting.
+	_ = flag.Bool("alsologtostderr", false,
+		"Deprecated: logs always go to stderr.")
 )
 
 // Linker-overridden variables.
@@ -56,10 +62,9 @@ var dbSchemaVersion int
 
 func main() {
 	iniflags.Parse()
-	defer log.Flush()
+	log.Setup(*verbosity)
 	ctx := context.Background()
 
-	log.CopyStandardLogTo("INFO")
 	log.Infof("Goliath %s.", version)
 	t, err := strconv.ParseInt(buildTimestamp, 10, 64)
 	if err != nil {

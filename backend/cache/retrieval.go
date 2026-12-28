@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/goliath/storage"
 	cuckoo "github.com/seiflotfy/cuckoofilter"

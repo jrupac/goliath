@@ -4,7 +4,7 @@ import (
 	"sort"
 	"time"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/rss/v2"
 )

@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 )
 
 // ErrBlockedAddress is returned when a dial is refused for naming an address

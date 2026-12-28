@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/encoding/prototext"

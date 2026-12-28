@@ -9,7 +9,7 @@ import (
 
 	"golang.org/x/net/html"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/goliath/utils"
 	"github.com/jrupac/rss/v2"

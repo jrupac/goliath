@@ -2,7 +2,7 @@ package models
 
 import (
 	"fmt"
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/utils"
 	"golang.org/x/crypto/sha3"
 	"time"

@@ -8,7 +8,7 @@ import (
 	"time"
 	_ "time/tzdata"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/lib/pq"
 )
