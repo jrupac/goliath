@@ -5,7 +5,7 @@ import (
 	"flag"
 	"time"
 
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 )
 
 var (

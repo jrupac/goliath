@@ -6,7 +6,6 @@ require (
 	codeberg.org/readeck/go-readability/v2 v2.1.3
 	github.com/PuerkitoBio/goquery v1.13.0
 	github.com/arbovm/levenshtein v0.0.0-20160628152529-48b4e1c0c4d0
-	github.com/golang/glog v1.2.5
 	github.com/jrupac/rss/v2 v2.1.0
 	github.com/klauspost/compress v1.20.3
 	github.com/kljensen/snowball v0.10.0

@@ -3,7 +3,7 @@ package opml
 import (
 	"bytes"
 	"encoding/xml"
-	log "github.com/golang/glog"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"golang.org/x/net/html/charset"
 	"io/ioutil"

@@ -93,7 +93,7 @@ goliath/
 - `github.com/seiflotfy/cuckoofilter` — probabilistic deduplication
 - `github.com/kljensen/snowball` — stemming for dedup
 - `github.com/prometheus/client_golang` — Prometheus metrics
-- `golang/glog` — structured logging
+- `log/slog`, through the printf-style wrapper in `backend/logging` — structured logging
 
 ## Frontend
 

@@ -12,8 +12,8 @@ import (
 
 	"github.com/PuerkitoBio/goquery"
 	"github.com/arbovm/levenshtein"
-	log "github.com/golang/glog"
 	"github.com/jrupac/goliath/cache"
+	log "github.com/jrupac/goliath/logging"
 	"github.com/jrupac/goliath/models"
 	"github.com/jrupac/rss/v2"
 	"github.com/kljensen/snowball"
