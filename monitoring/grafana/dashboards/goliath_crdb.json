@@ -516,7 +516,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "rate(txn_restarts_serializable{job=\"crdb\", instance=\"goliath-crdb\"}[5m])",
+          "expr": "clamp_min(delta(txn_restarts_serializable{job=\"crdb\", instance=\"goliath-crdb\"}[5m]), 0) / 300",
           "legendFormat": "Txn restarts (serializable)",
           "range": true,
           "refId": "B"
@@ -524,7 +524,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "rate(txn_restarts_writetooold{job=\"crdb\", instance=\"goliath-crdb\"}[5m])",
+          "expr": "clamp_min(delta(txn_restarts_writetooold{job=\"crdb\", instance=\"goliath-crdb\"}[5m]), 0) / 300",
           "legendFormat": "Txn restarts (write too old)",
           "range": true,
           "refId": "C"
@@ -767,7 +767,7 @@
         {
           "datasource": { "type": "prometheus", "uid": "Prometheus" },
           "editorMode": "code",
-          "expr": "sum(rate(rocksdb_block_cache_hits{job=\"crdb\", instance=\"goliath-crdb\"}[5m])) / clamp_min(sum(rate(rocksdb_block_cache_hits{job=\"crdb\", instance=\"goliath-crdb\"}[5m])) + sum(rate(rocksdb_block_cache_misses{job=\"crdb\", instance=\"goliath-crdb\"}[5m])), 1e-9)",
+          "expr": "sum(clamp_min(delta(rocksdb_block_cache_hits{job=\"crdb\", instance=\"goliath-crdb\"}[5m]), 0)) / clamp_min(sum(clamp_min(delta(rocksdb_block_cache_hits{job=\"crdb\", instance=\"goliath-crdb\"}[5m]), 0)) + sum(clamp_min(delta(rocksdb_block_cache_misses{job=\"crdb\", instance=\"goliath-crdb\"}[5m]), 0)), 1e-9)",
           "legendFormat": "Block Cache Hit Rate",
           "range": true,
           "refId": "A"
