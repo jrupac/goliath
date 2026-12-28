@@ -400,13 +400,27 @@ func (a Fever) handleMark(d storage.Database, u models.User, _ *responseType, r 
 		if err = d.MarkArticleForUser(u, models.ArticleId(id), as); err != nil {
 			return &apiError{err, true}
 		}
+		switch as {
+		case models.MarkActionRead:
+			articlesMarkedReadMetric.WithLabelValues(u.Username, models.ReadScopeIndividual).Add(1)
+		case models.MarkActionSaved:
+			articlesSavedMetric.WithLabelValues(u.Username).Add(1)
+		}
 	case "feed":
-		if _, err = d.MarkFeedForUser(u, models.FeedId(id), as); err != nil {
+		n, err := d.MarkFeedForUser(u, models.FeedId(id), as)
+		if err != nil {
 			return &apiError{err, true}
 		}
+		if as == models.MarkActionRead && n > 0 {
+			articlesMarkedReadMetric.WithLabelValues(u.Username, models.ReadScopeFeed).Add(float64(n))
+		}
 	case "group":
-		if _, err = d.MarkFolderForUser(u, models.FolderId(id), as); err != nil {
+		n, err := d.MarkFolderForUser(u, models.FolderId(id), as)
+		if err != nil {
 			return &apiError{err, true}
+		}
+		if as == models.MarkActionRead && n > 0 {
+			articlesMarkedReadMetric.WithLabelValues(u.Username, models.ReadScopeFolder).Add(float64(n))
 		}
 	default:
 		return &apiError{fmt.Errorf("malformed 'mark' value: %s", r.FormValue("mark")), false}

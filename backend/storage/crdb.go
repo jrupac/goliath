@@ -1500,18 +1500,56 @@ func (crdb *Crdb) MarkArticleForUser(u models.User, articleId models.ArticleId, 
 		return fmt.Errorf("invalid mark action: %+v", mark)
 	}
 
-	var query string
 	switch markType {
 	case models.MarkTypeRead:
-		query = `UPDATE Article SET read = $1, readat = CASE WHEN $1 THEN COALESCE(readat, now()) END WHERE userid = $2 AND id = $3`
+		if value {
+			rows, err := crdb.db.Query(
+				`UPDATE Article SET read = true, readat = COALESCE(readat, now())
+				 WHERE userid = $1 AND id = $2 AND read IS NOT TRUE
+				 RETURNING feed`,
+				u.UserId, articleId,
+			)
+			if err != nil {
+				return err
+			}
+			feedCounts, _, err := tallyFeedRows(rows)
+			if err != nil {
+				return err
+			}
+			crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeIndividual, models.ReadScopeIndividual, feedCounts)
+			return nil
+		}
+		_, err = crdb.db.Exec(
+			`UPDATE Article SET read = false, readat = NULL WHERE userid = $1 AND id = $2`,
+			u.UserId, articleId,
+		)
+		return err
 	case models.MarkTypeSaved:
-		query = `UPDATE Article SET saved = $1 WHERE userid = $2 AND id = $3`
+		if value {
+			rows, err := crdb.db.Query(
+				`UPDATE Article SET saved = true
+				 WHERE userid = $1 AND id = $2 AND saved IS NOT TRUE
+				 RETURNING feed`,
+				u.UserId, articleId,
+			)
+			if err != nil {
+				return err
+			}
+			feedCounts, _, err := tallyFeedRows(rows)
+			if err != nil {
+				return err
+			}
+			crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeSaved, models.ReadScopeSaved, feedCounts)
+			return nil
+		}
+		_, err = crdb.db.Exec(
+			`UPDATE Article SET saved = false WHERE userid = $1 AND id = $2`,
+			u.UserId, articleId,
+		)
+		return err
 	default:
 		return fmt.Errorf("invalid mark type: %+v", mark)
 	}
-
-	_, err = crdb.db.Exec(query, value, u.UserId, articleId)
-	return err
 }
 
 // MarkArticlesForUser sets the mark status of every article in `articleIds` to
@@ -1533,22 +1571,64 @@ func (crdb *Crdb) MarkArticlesForUser(u models.User, articleIds []models.Article
 		return 0, fmt.Errorf("invalid mark action: %+v", mark)
 	}
 
-	var query string
 	switch markType {
 	case models.MarkTypeRead:
-		query = `UPDATE Article SET read = $1, readat = CASE WHEN $1 THEN COALESCE(readat, now()) END WHERE userid = $2 AND id = ANY($3)`
+		if value {
+			rows, err := crdb.db.Query(
+				`UPDATE Article SET read = true, readat = COALESCE(readat, now())
+				 WHERE userid = $1 AND id = ANY($2) AND read IS NOT TRUE
+				 RETURNING feed`,
+				u.UserId, pq.Array(int64s(articleIds)),
+			)
+			if err != nil {
+				return 0, err
+			}
+			feedCounts, n, err := tallyFeedRows(rows)
+			if err != nil {
+				return 0, err
+			}
+			crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeIndividual, models.ReadScopeIndividual, feedCounts)
+			return n, nil
+		}
+		result, err := crdb.db.Exec(
+			`UPDATE Article SET read = false, readat = NULL WHERE userid = $1 AND id = ANY($2)`,
+			u.UserId, pq.Array(int64s(articleIds)),
+		)
+		if err != nil {
+			return 0, err
+		}
+		n, _ := result.RowsAffected()
+		return n, nil
 	case models.MarkTypeSaved:
-		query = `UPDATE Article SET saved = $1 WHERE userid = $2 AND id = ANY($3)`
+		if value {
+			rows, err := crdb.db.Query(
+				`UPDATE Article SET saved = true
+				 WHERE userid = $1 AND id = ANY($2) AND saved IS NOT TRUE
+				 RETURNING feed`,
+				u.UserId, pq.Array(int64s(articleIds)),
+			)
+			if err != nil {
+				return 0, err
+			}
+			feedCounts, n, err := tallyFeedRows(rows)
+			if err != nil {
+				return 0, err
+			}
+			crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeSaved, models.ReadScopeSaved, feedCounts)
+			return n, nil
+		}
+		result, err := crdb.db.Exec(
+			`UPDATE Article SET saved = false WHERE userid = $1 AND id = ANY($2)`,
+			u.UserId, pq.Array(int64s(articleIds)),
+		)
+		if err != nil {
+			return 0, err
+		}
+		n, _ := result.RowsAffected()
+		return n, nil
 	default:
 		return 0, fmt.Errorf("invalid mark type: %+v", mark)
 	}
-
-	result, err := crdb.db.Exec(query, value, u.UserId, pq.Array(int64s(articleIds)))
-	if err != nil {
-		return 0, err
-	}
-	n, _ := result.RowsAffected()
-	return n, nil
 }
 
 // MarkFeedForUser sets the mark status of all articles in `feedId` to `mark`.
@@ -1560,17 +1640,21 @@ func (crdb *Crdb) MarkFeedForUser(u models.User, feedId models.FeedId, mark mode
 		return 0, fmt.Errorf("feeds can only be marked as read")
 	}
 
-	_, value, err := mark.Parse()
-	if err != nil {
-		return 0, fmt.Errorf("invalid mark action: %+v", mark)
-	}
-
-	query := `UPDATE Article SET read = $1, readat = CASE WHEN $1 THEN COALESCE(readat, now()) END WHERE userid = $2 AND feed = $3`
-	result, err := crdb.db.Exec(query, value, u.UserId, feedId)
+	result, err := crdb.db.Exec(
+		`UPDATE Article SET read = true, readat = COALESCE(readat, now())
+		 WHERE userid = $1 AND feed = $2 AND read IS NOT TRUE`,
+		u.UserId, feedId,
+	)
 	if err != nil {
 		return 0, err
 	}
 	n, _ := result.RowsAffected()
+	if n > 0 {
+		crdb.recordReadingActivity(
+			u.UserId, time.Now(), models.ReadScopeFeed, models.ReadScopeBulk,
+			map[models.FeedId]int64{feedId: n},
+		)
+	}
 	return n, nil
 }
 
@@ -1584,19 +1668,22 @@ func (crdb *Crdb) MarkFolderForUser(u models.User, folderId models.FolderId, mar
 		return 0, fmt.Errorf("folders can only be marked as read")
 	}
 
-	_, value, err := mark.Parse()
-	if err != nil {
-		return 0, fmt.Errorf("invalid mark action: %+v", mark)
-	}
-
 	// With folderID = 0, mark everything as read.
 	if folderId == 0 {
-		query := `UPDATE Article SET read = $1, readat = CASE WHEN $1 THEN COALESCE(readat, now()) END WHERE userid = $2`
-		result, err := crdb.db.Exec(query, value, u.UserId)
+		rows, err := crdb.db.Query(
+			`UPDATE Article SET read = true, readat = COALESCE(readat, now())
+			 WHERE userid = $1 AND read IS NOT TRUE
+			 RETURNING feed`,
+			u.UserId,
+		)
 		if err != nil {
 			return 0, fmt.Errorf("failed to update articles for all folders: %w", err)
 		}
-		n, _ := result.RowsAffected()
+		feedCounts, n, err := tallyFeedRows(rows)
+		if err != nil {
+			return 0, err
+		}
+		crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeFolder, models.ReadScopeBulk, feedCounts)
 		return n, nil
 	}
 
@@ -1617,19 +1704,25 @@ func (crdb *Crdb) MarkFolderForUser(u models.User, folderId models.FolderId, mar
 			WHERE fc.userid = $1
 		)
 		UPDATE Article AS a
-		SET read = $3, readat = CASE WHEN $3 THEN COALESCE(readat, now()) END
+		SET read = true, readat = COALESCE(readat, now())
 		WHERE a.userid = $1
+		  AND a.read IS NOT TRUE
 		  AND a.feed IN (
 			SELECT id FROM Feed
 			WHERE userid = $1
 			  AND (folder IN (SELECT child FROM RecursiveFolders) OR folder = $2)
-		  );
+		  )
+		RETURNING a.feed;
 	`
-	result, err := crdb.db.Exec(query, u.UserId, folderId, value)
+	rows, err := crdb.db.Query(query, u.UserId, folderId)
 	if err != nil {
 		return 0, fmt.Errorf("failed to update articles for folder %d and its descendants: %w", folderId, err)
 	}
-	n, _ := result.RowsAffected()
+	feedCounts, n, err := tallyFeedRows(rows)
+	if err != nil {
+		return 0, err
+	}
+	crdb.recordReadingActivity(u.UserId, time.Now(), models.ReadScopeFolder, models.ReadScopeBulk, feedCounts)
 	return n, nil
 }
 

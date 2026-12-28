@@ -278,6 +278,40 @@ CREATE TABLE IF NOT EXISTS UserFeedMuteRegexes
             ON DELETE CASCADE
 );
 
+-- Durable reading activity rollups, kept independent of article GC so
+-- long-term habits and per-feed engagement survive beyond short retention.
+CREATE TABLE IF NOT EXISTS ReadingActivity
+(
+    userid      UUID     NOT NULL,
+    bucket_date DATE     NOT NULL,
+    hour        SMALLINT NOT NULL,
+    scope       STRING   NOT NULL,
+    count       INT      NOT NULL DEFAULT 0,
+    PRIMARY KEY (userid, bucket_date, hour, scope),
+    CONSTRAINT fk_reading_activity_user
+        FOREIGN KEY (userid)
+            REFERENCES UserTable (id)
+            ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS FeedReadActivity
+(
+    userid      UUID   NOT NULL,
+    bucket_date DATE   NOT NULL,
+    feedid      INT    NOT NULL,
+    scope       STRING NOT NULL,
+    count       INT    NOT NULL DEFAULT 0,
+    PRIMARY KEY (userid, bucket_date, feedid, scope),
+    CONSTRAINT fk_feed_read_activity_user
+        FOREIGN KEY (userid)
+            REFERENCES UserTable (id)
+            ON DELETE CASCADE,
+    CONSTRAINT fk_feed_read_activity_feed
+        FOREIGN KEY (userid, feedid)
+            REFERENCES Feed (userid, id)
+            ON DELETE CASCADE
+);
+
 -- Which migrations the database has had, written by goliath-cli as it applies
 -- them and read by the application at startup to decide whether it can run.
 CREATE TABLE IF NOT EXISTS SchemaVersion
@@ -294,7 +328,7 @@ CREATE TABLE IF NOT EXISTS SchemaVersion
 -- It is marked as `breaks_older_binaries` because this file cannot know
 -- what previous migrations may have been done on an existing DB.
 INSERT INTO SchemaVersion (version, name, breaks_older_binaries)
-SELECT 33, 'latest.sql', true
+SELECT 34, 'latest.sql', true
 WHERE NOT EXISTS (SELECT 1 FROM SchemaVersion)
   AND NOT EXISTS (SELECT 1 FROM UserTable);
 

@@ -629,8 +629,7 @@ func (a GReader) handleEditTag(w http.ResponseWriter, r *http.Request, user mode
 
 	switch mark {
 	case models.MarkActionRead:
-		hour, day := readActivityLabels()
-		articlesMarkedReadMetric.WithLabelValues(user.Username, "individual", hour, day).Add(float64(n))
+		articlesMarkedReadMetric.WithLabelValues(user.Username, models.ReadScopeIndividual).Add(float64(n))
 	case models.MarkActionSaved:
 		articlesSavedMetric.WithLabelValues(user.Username).Add(float64(n))
 	}
@@ -1141,8 +1140,7 @@ func (a GReader) markAllAsRead(w http.ResponseWriter, r *http.Request, user mode
 			a.returnError(w, http.StatusInternalServerError)
 			return
 		}
-		hour, day := readActivityLabels()
-		articlesMarkedReadMetric.WithLabelValues(user.Username, "folder", hour, day).Add(float64(n))
+		articlesMarkedReadMetric.WithLabelValues(user.Username, models.ReadScopeFolder).Add(float64(n))
 	} else if feedStr := r.Form.Get("s"); feedStr != "" {
 		feedId, err := parseFeedId(feedStr)
 		if err != nil {
@@ -1157,8 +1155,7 @@ func (a GReader) markAllAsRead(w http.ResponseWriter, r *http.Request, user mode
 			a.returnError(w, http.StatusInternalServerError)
 			return
 		}
-		hour, day := readActivityLabels()
-		articlesMarkedReadMetric.WithLabelValues(user.Username, "feed", hour, day).Add(float64(n))
+		articlesMarkedReadMetric.WithLabelValues(user.Username, models.ReadScopeFeed).Add(float64(n))
 	} else {
 		log.Warningf("Missing feed or folder ID")
 		a.returnError(w, http.StatusBadRequest)

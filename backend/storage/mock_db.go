@@ -72,6 +72,8 @@ type MockDB struct {
 	OnRestoreUser                                  func(username string, cutoff time.Time) (models.User, error)
 	OnPurgeDeletedUsers                            func(before time.Time) (int64, int64, error)
 	OnGetUserSummaries                             func() ([]models.UserSummary, error)
+	OnGetReadingActivityForUser                    func(u models.User) ([]models.ReadingActivityBucket, error)
+	OnGetFeedReadActivityForUser                   func(u models.User) ([]models.FeedReadActivityRow, error)
 }
 
 func (m *MockDB) Open(string) error { return nil }
@@ -273,6 +275,20 @@ func (m *MockDB) MarkFeedForUser(models.User, models.FeedId, models.MarkAction) 
 }
 func (m *MockDB) MarkFolderForUser(models.User, models.FolderId, models.MarkAction) (int64, error) {
 	return 0, nil
+}
+
+func (m *MockDB) GetReadingActivityForUser(u models.User) ([]models.ReadingActivityBucket, error) {
+	if m.OnGetReadingActivityForUser != nil {
+		return m.OnGetReadingActivityForUser(u)
+	}
+	return nil, nil
+}
+
+func (m *MockDB) GetFeedReadActivityForUser(u models.User) ([]models.FeedReadActivityRow, error) {
+	if m.OnGetFeedReadActivityForUser != nil {
+		return m.OnGetFeedReadActivityForUser(u)
+	}
+	return nil, nil
 }
 func (m *MockDB) UpdateLatestTimeForFeedForUser(u models.User, feedID models.FeedId, latest time.Time) error {
 	if m.OnUpdateLatestTimeForFeedForUser != nil {

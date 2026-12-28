@@ -106,6 +106,11 @@ type Database interface {
 	MarkFeedForUser(models.User, models.FeedId, models.MarkAction) (int64, error)
 	MarkFolderForUser(models.User, models.FolderId, models.MarkAction) (int64, error)
 
+	// Reading activity
+
+	GetReadingActivityForUser(models.User) ([]models.ReadingActivityBucket, error)
+	GetFeedReadActivityForUser(models.User) ([]models.FeedReadActivityRow, error)
+
 	// Metadata update
 
 	UpdateFeedMetadataForUser(models.User, models.Feed) error
